@@ -1,0 +1,25 @@
+Medidor de presion de agarre - Grupo 9 (UDD) - PCB Rev 4 (30-10-2026)
+=====================================================================
+Herramienta: KiCad 10.0
+Abrir: descomprimir la carpeta completa y abrir medidor_agarre_g9.kicad_pro.
+
+Bibliotecas del proyecto (rutas relativas, ${KIPRJMOD}):
+  libraries/G9.kicad_sym   simbolos propios (conectores LILYGO, J3, R, C, LED, SW, TP, agujero)
+  libraries/G9.pretty      LED_D5.0mm_CNC: copia de LED_THT:LED_D5.0mm con pads de 1,7 mm
+  sym-lib-table / fp-lib-table: registran ambas bibliotecas en el proyecto
+Demas huellas: bibliotecas oficiales de KiCad sin modificar. Modelos 3D: oficiales de KiCad.
+
+Reglas de fabricacion (CNC):
+  pistas 0,8 mm en B.Cu (cara inferior), separacion minima 0,8 mm, zona GND en B.Cu
+  4 agujeros M3 de 3,2 mm cerca de las esquinas (H1-H4)
+  placa 70 x 70 mm, sin vias
+
+Redes:
+  +3V3      J1-8, J3-1 (VIN), C1, C2(+), TP1
+  GND       J2-7, J3-2, C1, C2(-), D1-K, SW1, SW2, C3, C4, TP2
+  SDA       J2-3 (IO19) -> R1 -> SDA_EXT -> J3-4 ; TP3
+  SCL       J2-4 (IO18) -> R2 -> SCL_EXT -> J3-3 ; TP4
+  LED       J1-3 (IO4) -> R3 -> LED_A -> D1 anodo
+  BTN_CERO  J1-5 (IO6) -> SW1 -> GND (C3 en paralelo)
+  BTN_START J1-6 (IO7) -> SW2 -> GND (C4 en paralelo)
+Sin conectar: RST, IO2, IO5, IO10, TX, RX, IO9, IO8, 5V.
